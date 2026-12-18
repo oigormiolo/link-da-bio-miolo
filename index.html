@@ -95,6 +95,17 @@
   .redes a:hover{background:var(--amarelo)}
   .parceria{display:inline-block;margin-bottom:24px;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--verde)}
   .parceria:hover{color:var(--verde)}
+  /* parcerias */
+  .parc-card{background:#fff8ec;border:2px solid var(--tinta);border-radius:18px;box-shadow:6px 6px 0 var(--tinta);padding:clamp(24px,5vw,44px);max-width:720px;margin:0 auto;text-align:center}
+  .parc-card h2{margin:0 auto 12px}
+  .parc-intro{color:var(--tinta-2);max-width:48ch;margin:0 auto 26px}
+  .parc-acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px}
+  .btn-zap{background:#fff8ec;color:var(--tinta)}
+  .btn-zap:hover{background:var(--amarelo)}
+  .parc-email{font-size:14px;color:var(--tinta-2);margin-top:20px}
+  .parc-email strong{color:var(--tinta);user-select:all}
+  .copiar{font:inherit;font-weight:700;font-size:13px;color:var(--verde);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-left:4px}
+  @media (max-width:560px){.parc-acoes .btn{width:100%;justify-content:center}}
   .bordao{font-style:italic;font-weight:500;font-size:18px;color:var(--tinta);margin-bottom:6px}
 </style>
 </head>
@@ -156,7 +167,16 @@
     </div>
   </section>
 
-  <section class="sobre">
+  <section class="assine">
+    <div class="wrap">
+      <p class="eyebrow">Newsletter</p>
+      <h2>A próxima história pode chegar no seu e-mail.</h2>
+      <p class="intro">Aquelas histórias que a gente só ouve na mesa do bar, daquelas que você termina de ler e percebe que já viveu algo parecido.</p>
+      <a class="btn" href="https://oigormiolo.substack.com/subscribe" target="_blank" rel="noopener">Assinar a newsletter →</a>
+    </div>
+  </section>
+
+  <section class="sobre" style="background:var(--creme-2)">
     <div class="wrap">
       <p class="eyebrow">Quem escreve</p>
       <h2>Muitos trabalhos antes de contar histórias.</h2>
@@ -169,12 +189,18 @@
     </div>
   </section>
 
-  <section class="assine" style="background:var(--creme-2)">
+  <section class="parcerias" id="parcerias">
     <div class="wrap">
-      <p class="eyebrow">Newsletter</p>
-      <h2>A próxima história pode chegar no seu e-mail.</h2>
-      <p class="intro">Aquelas histórias que a gente só ouve na mesa do bar, daquelas que você termina de ler e percebe que já viveu algo parecido.</p>
-      <a class="btn" href="https://oigormiolo.substack.com/subscribe" target="_blank" rel="noopener">Assinar a newsletter →</a>
+      <div class="parc-card">
+        <p class="eyebrow">Parcerias e publicidade</p>
+        <h2>Sua marca dentro de uma história do Miolo.</h2>
+        <p class="parc-intro">Parceria, publicidade, permuta ou evento. Me conta o que você tem em mente e a gente vê o melhor formato juntos.</p>
+        <div class="parc-acoes">
+          <a class="btn btn-ver" href="mailto:eu@oigormiolo.com?subject=Parceria%20com%20o%20Miolo&amp;body=Oi%2C%20Igor!%0A%0AMarca%3A%20%0AO%20que%20a%20gente%20tem%20em%20mente%3A%20%0A">Mandar um e-mail →</a>
+          <a class="btn btn-zap" href="https://wa.me/5531994998957?text=Oi%2C%20Igor!%20Vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20uma%20parceria." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+        <p class="parc-email">ou escreva direto para <strong>eu@oigormiolo.com</strong> <button type="button" class="copiar" data-email="eu@oigormiolo.com">copiar</button></p>
+      </div>
     </div>
   </section>
 </main>
@@ -184,13 +210,20 @@
   <div class="wrap">
     <div class="redes">
       <a href="https://www.instagram.com/oigormiolo" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@oigormiolo" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.linkedin.com/in/oigormiolo" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://oigormiolo.substack.com" target="_blank" rel="noopener">Substack</a>
+      <a href="https://wa.me/5531994998957" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:eu@oigormiolo.com">E-mail</a>
     </div>
-    <a class="parceria" href="https://wa.me/5531994998957?text=Oi%2C%20Igor!%20Vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20uma%20parceria." target="_blank" rel="noopener">Parcerias e publicidade? Fale comigo no WhatsApp →</a>
     <p>Igor Gonçalves · Miolo</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.copiar').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.getAttribute('data-email');
+    try{navigator.clipboard.writeText(t).then(function(){b.textContent='copiado ✓';setTimeout(function(){b.textContent='copiar'},2000)})}catch(e){}
+  });
+});
+</script>
 </body>
 </html>
